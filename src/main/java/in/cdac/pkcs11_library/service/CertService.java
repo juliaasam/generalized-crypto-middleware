@@ -92,6 +92,7 @@ public class CertService {
                     now.after(cert.getNotAfter()),
                     now.before(cert.getNotBefore()),
                     !sender.isEmpty() && emails.contains(sender),
+                    cert.getSubjectX500Principal().equals(cert.getIssuerX500Principal()),
                     cert.getSerialNumber().toString(16)
             ));
         }

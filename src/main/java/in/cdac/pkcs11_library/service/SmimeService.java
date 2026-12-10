@@ -189,6 +189,9 @@ public class SmimeService {
             sb.append("Bcc: ").append(request.bcc()).append("\r\n");
         }
         sb.append("Subject: ").append(subject).append("\r\n");
+        sb.append("Date: ").append(java.time.format.DateTimeFormatter.RFC_1123_DATE_TIME
+                .format(java.time.ZonedDateTime.now(java.time.ZoneOffset.UTC)))
+                .append("\r\n");
         sb.append("MIME-Version: 1.0\r\n");
         sb.append("Content-Type: multipart/signed; protocol=\"application/pkcs7-signature\"; ")
                 .append("micalg=sha-256; boundary=\"").append(boundary).append("\"\r\n");

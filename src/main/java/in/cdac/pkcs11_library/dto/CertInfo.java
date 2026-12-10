@@ -14,6 +14,7 @@ public record CertInfo(
         boolean expired,
         boolean notYetValid,
         boolean matches,
+        boolean selfSigned,
         String serialNumber
 ) {
 }
